@@ -1,0 +1,10 @@
+test_all_fixture_scenarios (test_agent.Tests.test_all_fixture_scenarios) ... ok
+test_denial_never_executes (test_agent.Tests.test_denial_never_executes) ... ok
+test_gemini_native_call_parsing_mocked_http (test_agent.Tests.test_gemini_native_call_parsing_mocked_http) ... ok
+test_multiple_calls_rejected (test_agent.Tests.test_multiple_calls_rejected) ... ok
+test_timeout_fails_closed (test_agent.Tests.test_timeout_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK

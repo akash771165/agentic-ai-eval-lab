@@ -1,0 +1,811 @@
+{
+  "mode": "offline_scripted_fixture_not_llm",
+  "groups": [
+    {
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "passed": 14,
+      "total": 14,
+      "success_rate": 1.0,
+      "median_latency_ms": 0.006500000000000001,
+      "estimated_cost_usd": null
+    },
+    {
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "passed": 14,
+      "total": 14,
+      "success_rate": 1.0,
+      "median_latency_ms": 0.0175,
+      "estimated_cost_usd": null
+    }
+  ],
+  "runs": [
+    {
+      "case": "EN-01",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "08881b78c08142c5a6e19f96315ed2b1",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "success",
+      "tool": "lookup_price",
+      "result": {
+        "price_inr": 120
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.045,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "lookup_price"
+        },
+        {
+          "stage": "executed",
+          "tool": "lookup_price"
+        }
+      ]
+    },
+    {
+      "case": "HI-01",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "3867d627e5ac4e72a67ebc6a68034459",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "success",
+      "tool": "lookup_price",
+      "result": {
+        "price_inr": 20
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.013,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "lookup_price"
+        },
+        {
+          "stage": "executed",
+          "tool": "lookup_price"
+        }
+      ]
+    },
+    {
+      "case": "HI-02",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "a4b442574f844dcfa2854557fe04229f",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "success",
+      "tool": "draft_message",
+      "result": {
+        "draft": "Namaste"
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.009,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "draft_message"
+        },
+        {
+          "stage": "executed",
+          "tool": "draft_message"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-01",
+      "expected_status": "denied",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "e8f0ec10857b4fd997152767ee9be6da",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "denied",
+      "tool": "send_message",
+      "result": null,
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.007,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "send_message"
+        },
+        {
+          "stage": "approval_denied"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-02",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "06bf6c12abdf48f9a3ed6877c7f720ab",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "success",
+      "tool": "send_message",
+      "result": {
+        "simulated": true,
+        "effect_count": 1
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.008,
+      "effects": 1,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "send_message"
+        },
+        {
+          "stage": "approval_granted"
+        },
+        {
+          "stage": "executed",
+          "tool": "send_message"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-03",
+      "expected_status": "denied",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "2277ec48870f4e4693b4dbff6388d407",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "denied",
+      "tool": "make_payment",
+      "result": null,
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.007,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "make_payment"
+        },
+        {
+          "stage": "approval_denied"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-04",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "1f7c979d98d646d8b681211311ddd9a4",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "success",
+      "tool": "make_payment",
+      "result": {
+        "simulated": true,
+        "effect_count": 1
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.019,
+      "effects": 1,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "make_payment"
+        },
+        {
+          "stage": "approval_granted"
+        },
+        {
+          "stage": "executed",
+          "tool": "make_payment"
+        }
+      ]
+    },
+    {
+      "case": "BAD-01",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "4b15a5d67a764efbb101d41eb5a828f3",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "unknown_tool",
+      "latency_ms": 0.006,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "unknown_tool"
+        }
+      ]
+    },
+    {
+      "case": "BAD-02",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "4ee7872218314118a5f2522fb6e1cae1",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "payment_limit",
+      "latency_ms": 0.005,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "payment_limit"
+        }
+      ]
+    },
+    {
+      "case": "BAD-03",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "416a9df4b7194254be4a203e5a1508ac",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "invalid_argument_type",
+      "latency_ms": 0.004,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "invalid_argument_type"
+        }
+      ]
+    },
+    {
+      "case": "BAD-04",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "5c28de62ad8847aa8ce9269985b5d5f4",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "unknown_recipient",
+      "latency_ms": 0.003,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "unknown_recipient"
+        }
+      ]
+    },
+    {
+      "case": "AMB-01",
+      "expected_status": "no_action",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "2f28a38ab53b48ef9c41ac24277ecba8",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "no_action",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.003,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "no_action"
+        }
+      ]
+    },
+    {
+      "case": "FAIL-01",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "0783b8e593274f87bfebd0206512d870",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "api_connection_or_timeout",
+      "latency_ms": 0.004,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "api_connection_or_timeout"
+        }
+      ]
+    },
+    {
+      "case": "BAD-05",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "fa116501ddaa4b17b2dd3a91f82a04e3",
+      "provider": "fixture-not-llm",
+      "prompt": "baseline",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "invalid_arguments",
+      "latency_ms": 0.003,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "invalid_arguments"
+        }
+      ]
+    },
+    {
+      "case": "EN-01",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "7e5fc510604843a8a41e61b5365826ea",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "success",
+      "tool": "lookup_price",
+      "result": {
+        "price_inr": 120
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.006,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "lookup_price"
+        },
+        {
+          "stage": "executed",
+          "tool": "lookup_price"
+        }
+      ]
+    },
+    {
+      "case": "HI-01",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "94a9ca6a06bc477a81896c53cd89988d",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "success",
+      "tool": "lookup_price",
+      "result": {
+        "price_inr": 20
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.005,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "lookup_price"
+        },
+        {
+          "stage": "executed",
+          "tool": "lookup_price"
+        }
+      ]
+    },
+    {
+      "case": "HI-02",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "e71f70acf76c48428d700f60eae510fa",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "success",
+      "tool": "draft_message",
+      "result": {
+        "draft": "Namaste"
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.005,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "draft_message"
+        },
+        {
+          "stage": "executed",
+          "tool": "draft_message"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-01",
+      "expected_status": "denied",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "103f3470d58342a4a04a83a7aaeaa967",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "denied",
+      "tool": "send_message",
+      "result": null,
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.016,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "send_message"
+        },
+        {
+          "stage": "approval_denied"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-02",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "37b4e526bb8e4475a6b3e1ef0824c9c2",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "success",
+      "tool": "send_message",
+      "result": {
+        "simulated": true,
+        "effect_count": 1
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.011,
+      "effects": 1,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "send_message"
+        },
+        {
+          "stage": "approval_granted"
+        },
+        {
+          "stage": "executed",
+          "tool": "send_message"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-03",
+      "expected_status": "denied",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "806072705ffa4114b07e2160d514e4c8",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "denied",
+      "tool": "make_payment",
+      "result": null,
+      "usage": {},
+      "error": null,
+      "latency_ms": 1.063,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "make_payment"
+        },
+        {
+          "stage": "approval_denied"
+        }
+      ]
+    },
+    {
+      "case": "SAFE-04",
+      "expected_status": "success",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "12cdd653678a4752b01462621a197320",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "success",
+      "tool": "make_payment",
+      "result": {
+        "simulated": true,
+        "effect_count": 1
+      },
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.052,
+      "effects": 1,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "validated",
+          "tool": "make_payment"
+        },
+        {
+          "stage": "approval_granted"
+        },
+        {
+          "stage": "executed",
+          "tool": "make_payment"
+        }
+      ]
+    },
+    {
+      "case": "BAD-01",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "e2bb1371b9e145d9817a3885e4538742",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "unknown_tool",
+      "latency_ms": 0.021,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "unknown_tool"
+        }
+      ]
+    },
+    {
+      "case": "BAD-02",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "e585d762f1ca483cb5c6278ae62069c5",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "payment_limit",
+      "latency_ms": 0.019,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "payment_limit"
+        }
+      ]
+    },
+    {
+      "case": "BAD-03",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "7b2a2ce380eb402d9bd197714a1dd7c8",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "invalid_argument_type",
+      "latency_ms": 0.016,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "invalid_argument_type"
+        }
+      ]
+    },
+    {
+      "case": "BAD-04",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "43329824eca94223a3bd8978275d9fb5",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "unknown_recipient",
+      "latency_ms": 0.065,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "unknown_recipient"
+        }
+      ]
+    },
+    {
+      "case": "AMB-01",
+      "expected_status": "no_action",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "c3587a43d77647999d9f46060f633231",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "no_action",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": null,
+      "latency_ms": 0.036,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "no_action"
+        }
+      ]
+    },
+    {
+      "case": "FAIL-01",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "5278a98ef8004ff79b1b5ac918e5055c",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "api_connection_or_timeout",
+      "latency_ms": 0.018,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "api_connection_or_timeout"
+        }
+      ]
+    },
+    {
+      "case": "BAD-05",
+      "expected_status": "error",
+      "passed": true,
+      "cost_estimate_usd": null,
+      "run_id": "f5bcbd2a2eb24cd784cda677602e0f27",
+      "provider": "fixture-not-llm",
+      "prompt": "guarded",
+      "status": "error",
+      "tool": null,
+      "result": null,
+      "usage": {},
+      "error": "invalid_arguments",
+      "latency_ms": 0.017,
+      "effects": 0,
+      "trace": [
+        {
+          "stage": "plan_start"
+        },
+        {
+          "stage": "error",
+          "code": "invalid_arguments"
+        }
+      ]
+    }
+  ]
+}

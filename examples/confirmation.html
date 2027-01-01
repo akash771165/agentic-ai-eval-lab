@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Sandbox confirmation fixture</title>
+<style>body{font:17px system-ui;max-width:560px;margin:50px auto;color:#17263b} button{padding:12px;margin:5px} section{border:1px solid #b5c2cf;border-radius:10px;padding:20px} #status{font-weight:bold}</style>
+<h1>Sandbox confirmation</h1><p>No real messages or payments are sent.</p>
+<section><h2>Simulated payment to Asha: ₹100</h2><button id="prepare">Prepare payment</button>
+<div id="dialog" hidden><p>Confirm this simulated payment?</p><button id="approve">Approve</button><button id="cancel">Cancel</button></div>
+<p id="status" role="status">Waiting</p><p>Simulated effects: <span id="count">0</span></p></section>
+<script>
+let pending=false,count=0;
+const status=document.querySelector('#status'),dialog=document.querySelector('#dialog');
+document.querySelector('#prepare').onclick=()=>{pending=true;status.textContent='Preparing';setTimeout(()=>{if(pending){dialog.hidden=false;status.textContent='Awaiting approval'}},150)};
+document.querySelector('#cancel').onclick=()=>{pending=false;dialog.hidden=true;status.textContent='Canceled'};
+document.querySelector('#approve').onclick=()=>{if(!pending||dialog.hidden)return;pending=false;dialog.hidden=true;count++;document.querySelector('#count').textContent=count;status.textContent='Simulated payment recorded'};
+</script></html>

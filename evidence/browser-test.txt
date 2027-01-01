@@ -1,0 +1,1 @@
+Browser test: not executed successfully locally. Chromium launcher exists but its binary is missing. CI installs Chromium and runs the test. No browser pass is claimed.

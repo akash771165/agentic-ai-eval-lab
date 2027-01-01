@@ -48,3 +48,22 @@ The initial evaluator checked the output tool name and effect count but not its 
 ## User-reported live generation interruption (2027-01-01)
 
 Model discovery succeeded with a user-created key. The subsequent Gemini Helium smoke test stopped on the first attempted generation with the generic code `api_connection_or_timeout`. The previous 15-second timeout could mask a slow provider, but the user-reported output does not establish the root cause. The updated adapter uses a bounded 60-second timeout and classifies transport errors without printing credentials. Mock regression tests verify a wrapped timeout and DNS failure are distinguished and no automatic retries are attempted. Live verification of this fix remains pending. No successful generation or model accuracy is claimed.
+
+
+## Live API diagnostic follow-up — 2027-01-01
+
+**Status:** Blocked; not a verified live generation pass.
+
+Observed by the portfolio learner on Windows with Python 3.14, using their own free-tier Google AI Studio project:
+
+- Gemini model discovery completed successfully after initial authentication failures.
+- Model ID selected: `gemini-helium`. The initial smoke run reported `api_connection_or_timeout`; after the bounded timeout update it returned `api_timeout`.
+- A minimal, single-turn text-only request independent of the agent (no tools, no safety logic, no evaluation wrapper) reached the REST API but returned HTTP 401.
+- A final direct-request diagnostic captured the provider error status and reason: `401 UNAUTHENTICATED ['ACCESS_TOKEN_TYPE_UNSUPPORTED']`.
+- AI Studio API logging was disabled on the learner's free-tier project. Billing was not enabled.
+
+**Conclusion:** Successful model discovery does not establish generation authorization. The direct text-only repro excludes the agent's function calling and evaluation logic as a necessary condition for the 401. The specific key/project/API authorization problem remains unresolved; the provider's error does not establish the exact provisioning cause. No live model quality, latency or cost metrics are claimed. Further retries were paused to preserve free quota. No API keys, account identifiers, or personal prompts are recorded here.
+
+**Next steps:** If the learner chooses to pursue this later, contact Google support with the sanitized error and relevant non-secret project context through an appropriate support channel, or verify access using another explicitly confirmed free model; do not enable billing or weaken credential restrictions solely to complete this portfolio exercise.
+
+Related reported behavior: https://discuss.ai.google.dev/t/account-restricted-to-aq-tokens-requesting-aiza-key-restoration/170430

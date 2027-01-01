@@ -43,7 +43,7 @@ Enter anything except exactly `APPROVE` to deny the simulated action. Java's sou
 python live_check.py
 ```
 
-The wizard prompts for a hidden API key, lists model IDs, offers a limited smoke test or a full evaluation, and requires explicit confirmation of your free-tier quota and the maximum number of generation requests. It does not enable billing. A provider error stops additional requests and preserves incomplete evidence. Actual free-tier access is account/model specific; check [pricing](https://ai.google.dev/gemini-api/docs/pricing) and [rate limits](https://aistudio.google.com/rate-limit) yourself. The default live evidence is ignored by Git.
+The wizard prompts for a hidden API key, lists model IDs, offers a limited smoke test or a full evaluation, and requires explicit confirmation of your free-tier quota and the maximum number of generation requests. It does not enable billing. A provider error stops additional requests and preserves incomplete evidence. Generation uses a bounded 60-second timeout; timeout, DNS, TLS, and connection errors are distinguished without disclosing the key. No automatic retries occur. Actual free-tier access is account/model specific; check [pricing](https://ai.google.dev/gemini-api/docs/pricing) and [rate limits](https://aistudio.google.com/rate-limit) yourself. The default live evidence is ignored by Git.
 
 **Manual option:**
 
@@ -76,7 +76,7 @@ The test drives a local HTML page, waits for a delayed confirmation, cancels and
 
 | Evidence | Status |
 |---|---|
-| Python unittest | 8 tests passed locally, including 14 fixture subtests |
+| Python unittest | 9 tests passed locally, including 14 fixture subtests |
 | Offline evaluation | 14/14 per prompt profile; 28 runs, fixed responses |
 | Java approval policy | 10 checks passed locally using source-file mode |
 | API adapter | Mocked HTTP tests passed; live API not verified |

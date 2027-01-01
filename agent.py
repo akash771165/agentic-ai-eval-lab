@@ -1,5 +1,5 @@
 """Safe, single-action agent. Python 3.10+, standard library only."""
-import argparse, json, os, re, sys, time, uuid
+import argparse, json, os, re, sys, time, uuid, socket, ssl
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -56,12 +56,14 @@ class FixturePlanner:
         return case.get("call"), {}
 
 class GeminiPlanner:
-    def __init__(self, model, key):
+    def __init__(self, model, key, timeout=60):
         if not re.fullmatch(r"[a-zA-Z0-9_.-]+", model):
             raise ValueError("Invalid model identifier")
         if not key:
             raise ValueError("Set GEMINI_API_KEY locally; never commit it.")
-        self.key, self.name = key, model
+        if type(timeout) is not int or not 10 <= timeout <= 120:
+            raise ValueError("Timeout must be an integer between 10 and 120 seconds.")
+        self.key, self.name, self.timeout = key.strip(), model, timeout
     def plan(self, task, prompt):
         declarations = []
         for name, schema in SCHEMAS.items():
@@ -85,12 +87,23 @@ class GeminiPlanner:
         req = Request("https://generativelanguage.googleapis.com/v1beta/models/" + self.name + ":generateContent",
                       data=data, headers={"Content-Type":"application/json","x-goog-api-key":self.key})
         try:
-            with urlopen(req, timeout=15) as response:
+            with urlopen(req, timeout=self.timeout) as response:
                 raw = json.load(response)
         except HTTPError as e:
             raise AgentError("api_http_" + str(e.code)) from None
-        except (URLError, TimeoutError):
-            raise AgentError("api_connection_or_timeout") from None
+        except TimeoutError:
+            raise AgentError("api_timeout") from None
+        except URLError as e:
+            reason = e.reason
+            if isinstance(reason, TimeoutError):
+                raise AgentError("api_timeout") from None
+            if isinstance(reason, socket.gaierror):
+                raise AgentError("api_dns_error") from None
+            if isinstance(reason, ssl.SSLError):
+                raise AgentError("api_tls_error") from None
+            raise AgentError("api_connection_error") from None
+        except (ConnectionError, OSError):
+            raise AgentError("api_connection_error") from None
         except (ValueError, UnicodeError):
             raise AgentError("invalid_api_response") from None
         try:

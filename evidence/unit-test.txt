@@ -5,10 +5,11 @@ test_live_provider_error_stops_further_requests (test_agent.Tests.test_live_prov
 test_model_discovery_mocked (test_agent.Tests.test_model_discovery_mocked) ... ok
 test_multiple_calls_rejected (test_agent.Tests.test_multiple_calls_rejected) ... ok
 test_timeout_fails_closed (test_agent.Tests.test_timeout_fails_closed) ... ok
+test_wrapped_timeout_and_dns_are_distinct (test_agent.Tests.test_wrapped_timeout_and_dns_are_distinct) ... ok
 test_wrong_recipient_cannot_pass_or_be_approved (test_agent.Tests.test_wrong_recipient_cannot_pass_or_be_approved) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.011s
+Ran 9 tests in 0.022s
 
 OK
 Stopped after provider error: api_http_429

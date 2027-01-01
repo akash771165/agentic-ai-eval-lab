@@ -30,8 +30,18 @@ class Tests(unittest.TestCase):
     def test_timeout_fails_closed(self):
         with patch("agent.urlopen",side_effect=TimeoutError):
             result=run("pay Asha",GeminiPlanner("test-model","dummy"))
-            self.assertEqual(result["error"],"api_connection_or_timeout")
+            self.assertEqual(result["error"],"api_timeout")
             self.assertEqual(result["effects"],0)
+    def test_wrapped_timeout_and_dns_are_distinct(self):
+        import socket
+        from urllib.error import URLError
+        for error, expected in [(URLError(TimeoutError("slow")), "api_timeout"), (URLError(socket.gaierror("dns")), "api_dns_error")]:
+            with self.subTest(expected=expected), patch("agent.urlopen",side_effect=error) as http:
+                out=run("pen price",GeminiPlanner("test-model","dummy"))
+                self.assertEqual(out["error"],expected)
+                self.assertEqual(out["effects"],0)
+                self.assertEqual(http.call_args.kwargs["timeout"],60)
+                self.assertEqual(http.call_count,1)
     def test_multiple_calls_rejected(self):
         response=MagicMock()
         response.__enter__.return_value.read.return_value=json.dumps({"candidates":[{"content":{"parts":[{"functionCall":{"name":"lookup_price","args":{"item":"pen"}}},{"functionCall":{"name":"make_payment","args":{"recipient":"Asha","amount":10}}}]}}]})

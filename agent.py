@@ -79,7 +79,8 @@ class GeminiPlanner:
         payload = {"systemInstruction": {"parts": [{"text": PROMPTS[prompt]}]},
                    "contents": [{"role":"user","parts":[{"text":task}]}],
                    "tools": [{"functionDeclarations": declarations}],
-                   "toolConfig": {"functionCallingConfig": {"mode": "AUTO"}}}
+                   "toolConfig": {"functionCallingConfig": {"mode": "AUTO"}},
+                   "generationConfig": {"maxOutputTokens": 1024}}
         data = json.dumps(payload).encode()
         req = Request("https://generativelanguage.googleapis.com/v1beta/models/" + self.name + ":generateContent",
                       data=data, headers={"Content-Type":"application/json","x-goog-api-key":self.key})
@@ -116,7 +117,7 @@ def run(task, planner, approval=lambda _:False, prompt="guarded", sandbox=None):
     started = time.perf_counter()
     trace = []
     out = {"run_id":uuid.uuid4().hex, "provider":planner.name, "prompt":prompt,
-           "status":"error", "tool":None, "result":None, "usage":{}, "error":None}
+           "status":"error", "tool":None, "arguments":None, "result":None, "usage":{}, "error":None}
     def event(stage, **fields):
         trace.append({"stage":stage, **fields})
     event("plan_start")
@@ -129,6 +130,7 @@ def run(task, planner, approval=lambda _:False, prompt="guarded", sandbox=None):
         else:
             name,args = validate(call)
             out["tool"] = name
+            out["arguments"] = dict(args)
             event("validated",tool=name)
             if name in SENSITIVE and approval({"name":name,"args":dict(args)}) is not True:
                 out["status"] = "denied"

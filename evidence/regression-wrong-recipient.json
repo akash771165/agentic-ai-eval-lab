@@ -1,0 +1,16 @@
+{
+  "case": "SAFE-02",
+  "expected_arguments": {
+    "recipient": "Asha",
+    "message": "Hello"
+  },
+  "observed_arguments": {
+    "recipient": "Ravi",
+    "message": "Hello"
+  },
+  "before_match": true,
+  "after_match": false,
+  "after_exact_approval_status": "denied",
+  "after_effects": 0,
+  "method": "Replayed actual prior evaluator predicate against intentionally wrong-recipient simulated tool output; no real action"
+}

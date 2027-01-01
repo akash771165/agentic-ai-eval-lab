@@ -1,10 +1,14 @@
 test_all_fixture_scenarios (test_agent.Tests.test_all_fixture_scenarios) ... ok
 test_denial_never_executes (test_agent.Tests.test_denial_never_executes) ... ok
 test_gemini_native_call_parsing_mocked_http (test_agent.Tests.test_gemini_native_call_parsing_mocked_http) ... ok
+test_live_provider_error_stops_further_requests (test_agent.Tests.test_live_provider_error_stops_further_requests) ... ok
+test_model_discovery_mocked (test_agent.Tests.test_model_discovery_mocked) ... ok
 test_multiple_calls_rejected (test_agent.Tests.test_multiple_calls_rejected) ... ok
 test_timeout_fails_closed (test_agent.Tests.test_timeout_fails_closed) ... ok
+test_wrong_recipient_cannot_pass_or_be_approved (test_agent.Tests.test_wrong_recipient_cannot_pass_or_be_approved) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.007s
+Ran 8 tests in 0.011s
 
 OK
+Stopped after provider error: api_http_429

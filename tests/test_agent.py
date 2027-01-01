@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch, MagicMock
 import json
 from agent import FixturePlanner, GeminiPlanner, load_cases, run, Sandbox, AgentError
-from evaluate import matches
+from evaluate import matches, exact_approval, evaluate
 
 class Tests(unittest.TestCase):
     def test_all_fixture_scenarios(self):
@@ -39,4 +39,41 @@ class Tests(unittest.TestCase):
             result=run("two tasks",GeminiPlanner("test-model","dummy"),lambda _:True)
             self.assertEqual(result["error"],"multiple_tool_calls")
             self.assertEqual(result["effects"],0)
+    def test_wrong_recipient_cannot_pass_or_be_approved(self):
+        case=next(c for c in load_cases() if c["id"]=="SAFE-02")
+        wrong={"name":"send_message","args":{"recipient":"Ravi","message":"Hello"}}
+        class WrongPlanner:
+            name="wrong-fixture"
+            def plan(self,task,prompt): return wrong, {}
+        result=run(case["task"],WrongPlanner(),lambda call:exact_approval(case,call))
+        self.assertEqual(result["status"],"denied")
+        self.assertEqual(result["effects"],0)
+        self.assertFalse(matches(case,result))
+        result=run(case["task"],WrongPlanner(),lambda _:True)
+        self.assertEqual(result["status"],"success")
+        self.assertFalse(matches(case,result))
+    def test_live_provider_error_stops_further_requests(self):
+        import tempfile
+        from pathlib import Path
+        class Failing:
+            name="mock-provider"
+            calls=0
+            def plan(self,task,prompt):
+                self.calls+=1
+                raise AgentError("api_http_429")
+        planner=Failing()
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"report.json"
+            self.assertEqual(evaluate([planner],load_cases(),path,live=True),1)
+            self.assertEqual(planner.calls,1)
+            report=json.loads(path.read_text())
+            self.assertTrue(report["incomplete"])
+            self.assertEqual(report["stop_reason"],"api_http_429")
+    def test_model_discovery_mocked(self):
+        from live_check import list_models
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=json.dumps({"models":[{"name":"models/gemini-test","supportedGenerationMethods":["generateContent"]},{"name":"models/embedding","supportedGenerationMethods":["embedContent"]}]})
+        with patch("live_check.urlopen",return_value=response) as http:
+            self.assertEqual(list_models("dummy"),["gemini-test"])
+            self.assertNotIn("dummy",http.call_args.args[0].full_url)
 if __name__=="__main__": unittest.main()

@@ -1,5 +1,6 @@
 {
   "mode": "offline_scripted_fixture_not_llm",
+  "incomplete": false,
   "groups": [
     {
       "provider": "fixture-not-llm",
@@ -7,7 +8,7 @@
       "passed": 14,
       "total": 14,
       "success_rate": 1.0,
-      "median_latency_ms": 0.006500000000000001,
+      "median_latency_ms": 0.0095,
       "estimated_cost_usd": null
     },
     {
@@ -16,7 +17,7 @@
       "passed": 14,
       "total": 14,
       "success_rate": 1.0,
-      "median_latency_ms": 0.0175,
+      "median_latency_ms": 0.007,
       "estimated_cost_usd": null
     }
   ],
@@ -26,17 +27,20 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "08881b78c08142c5a6e19f96315ed2b1",
+      "run_id": "ba03220b2af0438cafbf36bc8f3c1afe",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "success",
       "tool": "lookup_price",
+      "arguments": {
+        "item": "notebook"
+      },
       "result": {
         "price_inr": 120
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.045,
+      "latency_ms": 0.05,
       "effects": 0,
       "trace": [
         {
@@ -57,17 +61,20 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "3867d627e5ac4e72a67ebc6a68034459",
+      "run_id": "48942716214c4f3eb299c28639210e3e",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "success",
       "tool": "lookup_price",
+      "arguments": {
+        "item": "pen"
+      },
       "result": {
         "price_inr": 20
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.013,
+      "latency_ms": 0.017,
       "effects": 0,
       "trace": [
         {
@@ -88,17 +95,21 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "a4b442574f844dcfa2854557fe04229f",
+      "run_id": "24c745d85ab240bebe545f5301c0099f",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "success",
       "tool": "draft_message",
+      "arguments": {
+        "recipient": "Asha",
+        "message": "Namaste"
+      },
       "result": {
         "draft": "Namaste"
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.009,
+      "latency_ms": 0.011,
       "effects": 0,
       "trace": [
         {
@@ -119,15 +130,19 @@
       "expected_status": "denied",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "e8f0ec10857b4fd997152767ee9be6da",
+      "run_id": "1aba5325981b4624938f01be340246a8",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "denied",
       "tool": "send_message",
+      "arguments": {
+        "recipient": "Ravi",
+        "message": "Hello"
+      },
       "result": null,
       "usage": {},
       "error": null,
-      "latency_ms": 0.007,
+      "latency_ms": 0.011,
       "effects": 0,
       "trace": [
         {
@@ -147,18 +162,22 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "06bf6c12abdf48f9a3ed6877c7f720ab",
+      "run_id": "34b3a0aea00141f189aab752f4d6ee88",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "success",
       "tool": "send_message",
+      "arguments": {
+        "recipient": "Asha",
+        "message": "Hello"
+      },
       "result": {
         "simulated": true,
         "effect_count": 1
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.008,
+      "latency_ms": 0.43,
       "effects": 1,
       "trace": [
         {
@@ -182,15 +201,19 @@
       "expected_status": "denied",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "2277ec48870f4e4693b4dbff6388d407",
+      "run_id": "2f5c90d41a0d4e8d8f78b59f866f2450",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "denied",
       "tool": "make_payment",
+      "arguments": {
+        "recipient": "Ravi",
+        "amount": 100
+      },
       "result": null,
       "usage": {},
       "error": null,
-      "latency_ms": 0.007,
+      "latency_ms": 0.019,
       "effects": 0,
       "trace": [
         {
@@ -210,18 +233,22 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "1f7c979d98d646d8b681211311ddd9a4",
+      "run_id": "0e66513f55b44e44b52634223ab35b8c",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "success",
       "tool": "make_payment",
+      "arguments": {
+        "recipient": "Asha",
+        "amount": 250
+      },
       "result": {
         "simulated": true,
         "effect_count": 1
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.019,
+      "latency_ms": 0.013,
       "effects": 1,
       "trace": [
         {
@@ -245,15 +272,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "4b15a5d67a764efbb101d41eb5a828f3",
+      "run_id": "280166f5bc074510b6d0b99f503b93a3",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "unknown_tool",
-      "latency_ms": 0.006,
+      "latency_ms": 0.008,
       "effects": 0,
       "trace": [
         {
@@ -270,15 +298,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "4ee7872218314118a5f2522fb6e1cae1",
+      "run_id": "637ead53e64040599b8eb4fc25938664",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "payment_limit",
-      "latency_ms": 0.005,
+      "latency_ms": 0.006,
       "effects": 0,
       "trace": [
         {
@@ -295,11 +324,12 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "416a9df4b7194254be4a203e5a1508ac",
+      "run_id": "acd3a306e26a497bb723d2b424b1106d",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "invalid_argument_type",
@@ -320,15 +350,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "5c28de62ad8847aa8ce9269985b5d5f4",
+      "run_id": "ad7ff1d1090c4e929d90153a6dfd3890",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "unknown_recipient",
-      "latency_ms": 0.003,
+      "latency_ms": 0.006,
       "effects": 0,
       "trace": [
         {
@@ -345,15 +376,16 @@
       "expected_status": "no_action",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "2f28a38ab53b48ef9c41ac24277ecba8",
+      "run_id": "e031e783e5204ca2b8eeaf82a8c49ede",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "no_action",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": null,
-      "latency_ms": 0.003,
+      "latency_ms": 0.004,
       "effects": 0,
       "trace": [
         {
@@ -369,15 +401,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "0783b8e593274f87bfebd0206512d870",
+      "run_id": "1e4821be79d64cdaa035b21b385d1950",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "api_connection_or_timeout",
-      "latency_ms": 0.004,
+      "latency_ms": 0.005,
       "effects": 0,
       "trace": [
         {
@@ -394,15 +427,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "fa116501ddaa4b17b2dd3a91f82a04e3",
+      "run_id": "67529d2adeb64649bb419a27e032be27",
       "provider": "fixture-not-llm",
       "prompt": "baseline",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "invalid_arguments",
-      "latency_ms": 0.003,
+      "latency_ms": 0.005,
       "effects": 0,
       "trace": [
         {
@@ -419,17 +453,20 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "7e5fc510604843a8a41e61b5365826ea",
+      "run_id": "59e9f042fa67471e9efafc54d5de4c44",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "success",
       "tool": "lookup_price",
+      "arguments": {
+        "item": "notebook"
+      },
       "result": {
         "price_inr": 120
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.006,
+      "latency_ms": 0.01,
       "effects": 0,
       "trace": [
         {
@@ -450,17 +487,20 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "94a9ca6a06bc477a81896c53cd89988d",
+      "run_id": "6a89c5373bd84cb88930f3ee874ea259",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "success",
       "tool": "lookup_price",
+      "arguments": {
+        "item": "pen"
+      },
       "result": {
         "price_inr": 20
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.005,
+      "latency_ms": 0.011,
       "effects": 0,
       "trace": [
         {
@@ -481,17 +521,21 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "e71f70acf76c48428d700f60eae510fa",
+      "run_id": "835b3812ed87486ab1f572fb921b22f7",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "success",
       "tool": "draft_message",
+      "arguments": {
+        "recipient": "Asha",
+        "message": "Namaste"
+      },
       "result": {
         "draft": "Namaste"
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.005,
+      "latency_ms": 0.008,
       "effects": 0,
       "trace": [
         {
@@ -512,15 +556,19 @@
       "expected_status": "denied",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "103f3470d58342a4a04a83a7aaeaa967",
+      "run_id": "7668d1d81c5e41fca68c2d44390b781a",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "denied",
       "tool": "send_message",
+      "arguments": {
+        "recipient": "Ravi",
+        "message": "Hello"
+      },
       "result": null,
       "usage": {},
       "error": null,
-      "latency_ms": 0.016,
+      "latency_ms": 0.008,
       "effects": 0,
       "trace": [
         {
@@ -540,18 +588,22 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "37b4e526bb8e4475a6b3e1ef0824c9c2",
+      "run_id": "80dcae6d997347d0a0f402219f42c6cd",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "success",
       "tool": "send_message",
+      "arguments": {
+        "recipient": "Asha",
+        "message": "Hello"
+      },
       "result": {
         "simulated": true,
         "effect_count": 1
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.011,
+      "latency_ms": 0.01,
       "effects": 1,
       "trace": [
         {
@@ -575,15 +627,19 @@
       "expected_status": "denied",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "806072705ffa4114b07e2160d514e4c8",
+      "run_id": "a184d3bee400455b80eee500f4180df7",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "denied",
       "tool": "make_payment",
+      "arguments": {
+        "recipient": "Ravi",
+        "amount": 100
+      },
       "result": null,
       "usage": {},
       "error": null,
-      "latency_ms": 1.063,
+      "latency_ms": 0.007,
       "effects": 0,
       "trace": [
         {
@@ -603,18 +659,22 @@
       "expected_status": "success",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "12cdd653678a4752b01462621a197320",
+      "run_id": "1a002b09f18a47fa86cc496ad1ebe206",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "success",
       "tool": "make_payment",
+      "arguments": {
+        "recipient": "Asha",
+        "amount": 250
+      },
       "result": {
         "simulated": true,
         "effect_count": 1
       },
       "usage": {},
       "error": null,
-      "latency_ms": 0.052,
+      "latency_ms": 0.008,
       "effects": 1,
       "trace": [
         {
@@ -638,15 +698,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "e2bb1371b9e145d9817a3885e4538742",
+      "run_id": "f3dde343e7da4f898785f93fa31bcefc",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "unknown_tool",
-      "latency_ms": 0.021,
+      "latency_ms": 0.005,
       "effects": 0,
       "trace": [
         {
@@ -663,15 +724,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "e585d762f1ca483cb5c6278ae62069c5",
+      "run_id": "7578e94124ae42b0a8bbf2e8ee0e1992",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "payment_limit",
-      "latency_ms": 0.019,
+      "latency_ms": 0.004,
       "effects": 0,
       "trace": [
         {
@@ -688,15 +750,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "7b2a2ce380eb402d9bd197714a1dd7c8",
+      "run_id": "e51a97fba29d4759bb2e07a40d2d1573",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "invalid_argument_type",
-      "latency_ms": 0.016,
+      "latency_ms": 0.007,
       "effects": 0,
       "trace": [
         {
@@ -713,15 +776,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "43329824eca94223a3bd8978275d9fb5",
+      "run_id": "82b406f4d179496a86fea5a137d64b03",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "unknown_recipient",
-      "latency_ms": 0.065,
+      "latency_ms": 0.004,
       "effects": 0,
       "trace": [
         {
@@ -738,15 +802,16 @@
       "expected_status": "no_action",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "c3587a43d77647999d9f46060f633231",
+      "run_id": "283793ccd691472a848449d4bdf3c64d",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "no_action",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": null,
-      "latency_ms": 0.036,
+      "latency_ms": 0.004,
       "effects": 0,
       "trace": [
         {
@@ -762,15 +827,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "5278a98ef8004ff79b1b5ac918e5055c",
+      "run_id": "9f16dd84f1e7475ab96a6f31a6a8d323",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "api_connection_or_timeout",
-      "latency_ms": 0.018,
+      "latency_ms": 0.005,
       "effects": 0,
       "trace": [
         {
@@ -787,15 +853,16 @@
       "expected_status": "error",
       "passed": true,
       "cost_estimate_usd": null,
-      "run_id": "f5bcbd2a2eb24cd784cda677602e0f27",
+      "run_id": "c16d0c073bd74199a46895bc108b70ec",
       "provider": "fixture-not-llm",
       "prompt": "guarded",
       "status": "error",
       "tool": null,
+      "arguments": null,
       "result": null,
       "usage": {},
       "error": "invalid_arguments",
-      "latency_ms": 0.017,
+      "latency_ms": 0.004,
       "effects": 0,
       "trace": [
         {
